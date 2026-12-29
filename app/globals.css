@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@source "../components";
+@source "../app";
+@source "../data";
+
+@layer base {
+  :root {
+    --bg-canvas: #ffffff;
+    --bg-subtle: #f7f7f5;
+    --bg-stone: #f1f0ec;
+    --ink-primary: #121417;
+    --ink-secondary: #4e5562;
+    --ink-muted: #767d89;
+    --accent-bronze: #8b6f47;
+    --accent-bronze-soft: #efe9df;
+    --border-hairline: rgba(18, 20, 23, 0.09);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #121417;
+    color: #ffffff;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.swiper-pagination-bullet {
+  background: rgba(18, 20, 23, 0.2) !important;
+  opacity: 1 !important;
+  width: 22px !important;
+  height: 2px !important;
+  border-radius: 0 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #121417 !important;
+  width: 40px !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
