@@ -42,7 +42,7 @@ export default function HeroSection() {
       >
         {siteData.hero.slides.map((slide, idx) => (
           <SwiperSlide key={idx}>
-            <div className="relative h-[540px] w-full sm:h-[620px] lg:h-[680px]">
+            <div className="relative h-[600px] w-full sm:h-[620px] lg:h-[680px]">
               {slide.type === "video" ? (
                 <video
                   src={slide.src}

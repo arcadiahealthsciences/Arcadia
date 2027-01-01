@@ -116,7 +116,7 @@ export const siteData = {
       {
         type: "image",
         src: "/img/des.png",
-        mobileSrc: "/img/des.png",
+        mobileSrc: "/img/mob.png",
         eyebrow: "Arcadia Castle · Chalakudy",
         title: "Healthcare, Education & Nature in One Campus",
         subtitle:
