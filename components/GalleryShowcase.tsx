@@ -13,10 +13,8 @@ interface ArchiveItem {
   caption: string;
   alt: string;
   categorySlug: string;
-  categoryIndex: string;
   categoryName: string;
   subSlug?: string;
-  subCode?: string;
   subName?: string;
 }
 
@@ -35,10 +33,8 @@ function buildArchiveItems(): ArchiveItem[] {
           caption: photo.caption,
           alt: `${sub.name} — ${photo.caption}`,
           categorySlug: cat.slug,
-          categoryIndex: cat.index,
           categoryName: cat.name,
           subSlug: sub.slug,
-          subCode: sub.code,
           subName: sub.name,
         });
       }
@@ -52,7 +48,6 @@ function buildArchiveItems(): ArchiveItem[] {
         caption: cat.tagline,
         alt: cat.alt,
         categorySlug: cat.slug,
-        categoryIndex: cat.index,
         categoryName: cat.name,
       });
     }
@@ -63,25 +58,27 @@ function buildArchiveItems(): ArchiveItem[] {
 
 export default function GalleryShowcase() {
   const [selectedSlug, setSelectedSlug] = useState<string>("all");
+  const [selectedSubSlug, setSelectedSubSlug] = useState<string>("all");
   const gridRef = useRef<HTMLDivElement>(null);
 
   const allItems = useMemo(() => buildArchiveItems(), []);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const item of allItems) {
-      counts[item.categorySlug] = (counts[item.categorySlug] ?? 0) + 1;
-    }
-    return counts;
-  }, [allItems]);
-
-  const visibleItems = useMemo(
-    () =>
-      selectedSlug === "all"
-        ? allItems
-        : allItems.filter((item) => item.categorySlug === selectedSlug),
-    [allItems, selectedSlug]
+  const activeCategory = useMemo(
+    () => siteData.categories.find((c) => c.slug === selectedSlug) ?? null,
+    [selectedSlug]
   );
+
+  const visibleItems = useMemo(() => {
+    if (selectedSlug === "all") return allItems;
+    const catItems = allItems.filter((item) => item.categorySlug === selectedSlug);
+    if (selectedSubSlug === "all") return catItems;
+    return catItems.filter((item) => item.subSlug === selectedSubSlug);
+  }, [allItems, selectedSlug, selectedSubSlug]);
+
+  const handleSelectCategory = (slug: string) => {
+    setSelectedSlug(slug);
+    setSelectedSubSlug("all");
+  };
 
   useEffect(() => {
     const container = gridRef.current;
@@ -91,32 +88,23 @@ export default function GalleryShowcase() {
       Fancybox.unbind(container, "[data-fancybox='arcadia-gallery']");
       Fancybox.close();
     };
-  }, [selectedSlug]);
+  }, [selectedSlug, selectedSubSlug]);
 
   return (
     <div className="py-12 sm:py-16">
       <div className="container mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Division Filter Tabs */}
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto border-b border-slate-200/80 px-4 pb-6 sm:mx-0 sm:px-0">
+        {/* Main Category Filter Bar */}
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto border-b border-[#1c1210]/10 px-4 pb-5 sm:mx-0 sm:px-0">
           <button
             type="button"
-            onClick={() => setSelectedSlug("all")}
-            className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
+            onClick={() => handleSelectCategory("all")}
+            className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition-all ${
               selectedSlug === "all"
-                ? "border-[#121417] bg-[#121417] text-white"
-                : "border-slate-200 bg-white text-[#4e5562] hover:border-slate-400 hover:text-[#121417]"
+                ? "border-[#1b6b40] bg-[#1b6b40] text-white"
+                : "border-[#1c1210]/15 bg-white text-[#4a403d] hover:border-[#e06b2b] hover:text-[#1c1210]"
             }`}
           >
             <span>All Spaces</span>
-            <span
-              className={`rounded-full px-2 py-0.5 text-[10px] ${
-                selectedSlug === "all"
-                  ? "bg-white/15 text-white"
-                  : "bg-[#f4f4f1] text-[#525866]"
-              }`}
-            >
-              {allItems.length}
-            </span>
           </button>
 
           {siteData.categories.map((cat) => {
@@ -125,30 +113,53 @@ export default function GalleryShowcase() {
               <button
                 key={cat.slug}
                 type="button"
-                onClick={() => setSelectedSlug(cat.slug)}
-                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
+                onClick={() => handleSelectCategory(cat.slug)}
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition-all ${
                   active
-                    ? "border-[#121417] bg-[#121417] text-white"
-                    : "border-slate-200 bg-white text-[#4e5562] hover:border-slate-400 hover:text-[#121417]"
+                    ? "border-[#1b6b40] bg-[#1b6b40] text-white"
+                    : "border-[#1c1210]/15 bg-white text-[#4a403d] hover:border-[#e06b2b] hover:text-[#1c1210]"
                 }`}
               >
-                <span className={active ? "text-[#e3cfb0]" : "text-[#8b6f47]"}>
-                  {cat.index}
-                </span>
                 <span>{cat.name}</span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] ${
-                    active
-                      ? "bg-white/15 text-white"
-                      : "bg-[#f4f4f1] text-[#525866]"
-                  }`}
-                >
-                  {categoryCounts[cat.slug] ?? 0}
-                </span>
               </button>
             );
           })}
         </div>
+
+        {/* Inner Category Filter Bar */}
+        {activeCategory && (
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto border-b border-[#1c1210]/8 bg-[#f9f8f6] px-4 py-3.5 sm:mx-0 sm:rounded-b-2xl sm:px-4">
+            <button
+              type="button"
+              onClick={() => setSelectedSubSlug("all")}
+              className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                selectedSubSlug === "all"
+                  ? "bg-[#1b6b40] text-white"
+                  : "bg-white text-[#4a403d] hover:text-[#1b6b40]"
+              }`}
+            >
+              All {activeCategory.name}
+            </button>
+
+            {activeCategory.innerCategories.map((sub) => {
+              const active = selectedSubSlug === sub.slug;
+              return (
+                <button
+                  key={sub.slug}
+                  type="button"
+                  onClick={() => setSelectedSubSlug(sub.slug)}
+                  className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-[#1b6b40] text-white"
+                      : "bg-white text-[#4a403d] hover:text-[#1b6b40]"
+                  }`}
+                >
+                  {sub.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Lightbox Gallery Grid */}
         <div
@@ -157,23 +168,23 @@ export default function GalleryShowcase() {
         >
           {visibleItems.map((item) => {
             const detailHref = item.subSlug
-              ? `/categories/${item.categorySlug}/${item.subSlug}`
-              : `/categories/${item.categorySlug}`;
+              ? `/services/${item.categorySlug}/${item.subSlug}`
+              : `/services/${item.categorySlug}`;
             const label = item.subName
-              ? `${item.subCode} · ${item.subName}`
-              : `${item.categoryIndex} · ${item.categoryName}`;
+              ? `${item.categoryName} · ${item.subName}`
+              : item.categoryName;
 
             return (
               <article
                 key={item.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:border-slate-300 hover:shadow-[0_18px_40px_-20px_rgba(18,20,23,0.14)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#1c1210]/10 bg-white transition-all duration-300 hover:border-[#1b6b40]/50 hover:shadow-[0_18px_40px_-20px_rgba(27,107,64,0.16)]"
               >
                 <a
                   href={item.image}
                   data-fancybox="arcadia-gallery"
                   data-caption={`${item.categoryName} — ${item.caption}`}
                   aria-label={`View ${item.caption} in lightbox`}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#f1f0ec]"
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#f1efeb]"
                 >
                   <Image
                     src={item.image}
@@ -182,20 +193,17 @@ export default function GalleryShowcase() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#121417] uppercase">
-                    {item.categoryIndex} · {item.categoryName}
-                  </span>
-                  <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#121417] shadow-sm transition-colors group-hover:bg-[#121417] group-hover:text-white">
+                  <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#1b6b40] shadow-sm transition-colors group-hover:bg-[#1b6b40] group-hover:text-white">
                     <Expand className="h-4 w-4" />
                   </span>
                 </a>
 
-                <div className="flex flex-1 items-center justify-between gap-3 border-t border-slate-100 bg-white px-5 py-4">
+                <div className="flex flex-1 items-center justify-between gap-3 border-t border-[#1c1210]/8 bg-white px-5 py-4">
                   <div className="min-w-0">
-                    <p className="truncate text-[10px] font-semibold tracking-[0.16em] text-[#8b6f47] uppercase">
+                    <p className="truncate text-xs font-semibold text-[#e06b2b]">
                       {label}
                     </p>
-                    <h2 className="mt-1 truncate text-sm font-semibold text-[#121417]">
+                    <h2 className="mt-0.5 truncate text-sm font-semibold text-[#1c1210]">
                       {item.caption}
                     </h2>
                   </div>
@@ -203,7 +211,7 @@ export default function GalleryShowcase() {
                   <Link
                     href={detailHref}
                     aria-label={`Open ${item.subName ?? item.categoryName}`}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-[#121417] transition-colors hover:border-[#121417] hover:bg-[#121417] hover:text-white"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#1c1210]/15 text-[#1c1210] transition-colors hover:border-[#1b6b40] hover:bg-[#1b6b40] hover:text-white"
                   >
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>

@@ -1,19 +1,21 @@
 import HeroSection from "@/components/home/HeroSection";
-import OverviewStrip from "@/components/home/OverviewStrip";
-import CategoriesShowcase from "@/components/home/CategoriesShowcase";
-import CategoryExplorer from "@/components/home/CategoryExplorer";
+import CategoryIconStrip from "@/components/home/CategoryIconStrip";
 import AboutPreviewSection from "@/components/home/AboutPreviewSection";
-import ContactBannerSection from "@/components/home/ContactBannerSection";
+import CategoriesShowcase from "@/components/home/CategoriesShowcase";
+import FeaturedGallerySection from "@/components/home/FeaturedGallerySection";
+import CampusVideoBanner from "@/components/home/CampusVideoBanner";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <OverviewStrip />
-      <CategoriesShowcase />
-      <CategoryExplorer />
+      <CategoryIconStrip />
       <AboutPreviewSection />
-      <ContactBannerSection />
+      <CategoriesShowcase />
+      <FeaturedGallerySection />
+      <CampusVideoBanner />
+      <TestimonialsSection />
     </>
   );
 }

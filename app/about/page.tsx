@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye, Target } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 import { siteData } from "@/data/siteData";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Arcadia Castle, our multi-sector vision across Healthcare, Education, Living & Hospitality, and Lifestyle & Craft.",
+    "Learn about Arcadia Castle in Chalakudy — our story, vision, and mission as a calm green biodiversity campus.",
 };
 
 export default function AboutPage() {
@@ -15,159 +15,136 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white">
-      {/* Page Header */}
-      <section className="border-b border-slate-200/80 bg-[#fafaf8] py-14 sm:py-20">
-        <div className="container mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="flex items-center gap-2 text-xs text-[#767d89]">
-            <Link href="/" className="transition-colors hover:text-[#121417]">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="font-medium text-[#121417]">About Us</span>
-          </div>
+      <PageHeader
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+        title="About Arcadia Castle"
+        image="/img/campus-building-front.jpg"
+        imageAlt="Arcadia Castle main campus building at Green Garden Avenue, Chalakudy"
+      />
 
-          <p className="mt-6 text-[11px] font-semibold tracking-[0.22em] text-[#8b6f47] uppercase">
-            {about.eyebrow}
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-[#121417] sm:text-5xl">
-            {about.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4e5562] sm:text-lg">
-            {about.lead}
-          </p>
-        </div>
-      </section>
-
-      {/* Story & Leadership Portrait */}
-      <section className="border-b border-slate-200/80 py-16 sm:py-20">
-        <div className="container mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-[#fafaf8] p-3">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#f1f0ec]">
-                  <Image
-                    src={about.founder.image}
-                    alt={about.founder.alt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="px-3 pt-4 pb-2">
-                  <p className="text-sm font-semibold text-[#121417]">
-                    {about.founder.name}
-                  </p>
-                  <p className="text-xs text-[#525866]">{about.founder.role}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#8b6f47] uppercase">
-                OUR PERSPECTIVE
-              </p>
-              <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#121417]">
-                One standard of clarity across four distinct disciplines.
+      {/* Section 1: About Us Main Content & Campus Video */}
+      <section className="border-b border-[#1c1210]/10 py-14 sm:py-18">
+        <div className="container mx-auto px-2 sm:px-4 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div data-aos="fade-up" className="lg:col-span-7">
+              <h2 className="font-serif-editorial text-3xl font-semibold tracking-tight text-[#1c1210] sm:text-4xl">
+                {about.title}
               </h2>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#4e5562]">
+              <p className="mt-4 text-base leading-relaxed text-[#4a403d]">
+                {about.lead}
+              </p>
+
+              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#4a403d]">
                 {about.storyParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
 
-              <blockquote className="mt-8 border-l-2 border-[#8b6f47] pl-5 font-serif-editorial text-2xl leading-snug text-[#121417] italic">
-                &ldquo;{about.founder.quote}&rdquo;
-              </blockquote>
-
-              <div className="mt-10 grid grid-cols-1 gap-6 border-t border-slate-100 pt-8 sm:grid-cols-3">
+              <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#1c1210]/10 pt-8 sm:grid-cols-3">
                 {about.pillars.map((pillar) => (
-                  <div key={pillar.number}>
-                    <span className="text-xs font-semibold text-[#8b6f47]">
-                      {pillar.number}
-                    </span>
-                    <h3 className="mt-1.5 text-sm font-semibold text-[#121417]">
+                  <div
+                    key={pillar.title}
+                    className="border-l-2 border-[#1b6b40]/45 pl-4"
+                  >
+                    <h3 className="text-sm font-semibold text-[#1c1210]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#525866]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#4a403d]">
                       {pillar.body}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
+
+            <div data-aos="fade-up" data-aos-delay="80" className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-[#1c1210]/10 bg-[#f9f8f6] p-2.5">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#1c1210]">
+                  <video
+                    src="/video/arcadia-campus-harvest.mp4"
+                    poster="/img/campus-pool-garden.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Division Directory Overview */}
-      <section className="bg-[#fafaf8] py-16 sm:py-20">
-        <div className="container mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#8b6f47] uppercase">
-                PORTFOLIO STRUCTURE
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#121417]">
-                Four Divisions, Ten Specialized Units
+      {/* Section 2: Our Vision & Our Mission */}
+      <section className="border-b border-[#1c1210]/10 bg-[#f9f8f6] py-14 sm:py-18">
+        <div className="container mx-auto px-2 sm:px-4 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {/* Our Vision */}
+            <div
+              data-aos="fade-up"
+              className="rounded-3xl border border-[#1c1210]/10 bg-white p-8 sm:p-10"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf4ee] text-[#1b6b40]">
+                <Eye className="h-5 w-5" />
+              </span>
+              <h2 className="font-serif-editorial mt-5 text-3xl font-semibold tracking-tight text-[#1c1210]">
+                Our Vision
               </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#4a403d]">
+                {about.vision}
+              </p>
             </div>
-            <Link
-              href="/categories"
-              className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#121417] uppercase hover:text-[#8b6f47]"
+
+            {/* Our Mission */}
+            <div
+              data-aos="fade-up"
+              data-aos-delay="80"
+              className="rounded-3xl border border-[#1c1210]/10 bg-white p-8 sm:p-10"
             >
-              <span>Browse Full Categories</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf4ee] text-[#1b6b40]">
+                <Target className="h-5 w-5" />
+              </span>
+              <h2 className="font-serif-editorial mt-5 text-3xl font-semibold tracking-tight text-[#1c1210]">
+                Our Mission
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#4a403d]">
+                {about.mission}
+              </p>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {categories.map((cat) => (
-              <div
-                key={cat.slug}
-                className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs font-semibold tracking-[0.16em] text-[#8b6f47] uppercase">
-                    Division {cat.index}
-                  </span>
-                  <span className="rounded-full bg-[#fafaf8] px-3 py-1 text-[11px] font-medium text-[#525866]">
-                    {cat.innerCategories.length} Inner Categories
-                  </span>
-                </div>
-
-                <h3 className="mt-3 text-2xl font-semibold text-[#121417]">
-                  {cat.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4e5562]">
-                  {cat.description}
-                </p>
-
-                <ul className="mt-5 divide-y divide-slate-100 border-t border-slate-100">
-                  {cat.innerCategories.map((sub) => (
-                    <li key={sub.slug}>
-                      <Link
-                        href={`/categories/${cat.slug}/${sub.slug}`}
-                        className="flex items-center justify-between py-3 text-sm text-[#121417] transition-colors hover:text-[#8b6f47]"
-                      >
-                        <span className="font-medium">{sub.name}</span>
-                        <span className="text-xs text-[#767d89]">{sub.code}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+      {/* Minimal Text-Only Separate Services Box */}
+      <section className="bg-white py-12 sm:py-14">
+        <div className="container mx-auto px-2 sm:px-4 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#1c1210]/10 bg-[#f9f8f6] p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div>
+              <p className="text-xs font-semibold text-[#e06b2b]">
+                Services
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    href={`/services/${cat.slug}`}
+                    className="rounded-full border border-[#1c1210]/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1c1210] transition-colors hover:border-[#1b6b40] hover:text-[#1b6b40]"
+                  >
+                    {cat.name}
+                  </Link>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div className="mt-12 flex justify-center">
             <Link
-              href="/contact"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#121417] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#8b6f47]"
+              href="/services"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#1b6b40] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#134e2e]"
             >
-              <span>Get in Touch</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Explore Services</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

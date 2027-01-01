@@ -1,7 +1,27 @@
+export type CategoryIconKey =
+  | "heart-pulse"
+  | "droplets"
+  | "smile"
+  | "leaf"
+  | "brain"
+  | "graduation-cap"
+  | "book-open"
+  | "waves"
+  | "palette"
+  | "trees"
+  | "sprout"
+  | "fish"
+  | "apple"
+  | "flower-2"
+  | "sun"
+  | "compass"
+  | "bus"
+  | "map-pin";
+
 export interface InnerCategory {
   slug: string;
-  code: string;
   name: string;
+  icon: CategoryIconKey;
   tagline: string;
   summary: string;
   description: string;
@@ -12,6 +32,11 @@ export interface InnerCategory {
     image: string;
     caption: string;
   }[];
+  video?: {
+    src: string;
+    poster: string;
+    caption: string;
+  };
 }
 
 export interface DivisionContact {
@@ -27,9 +52,9 @@ export interface DivisionContact {
 
 export interface MainCategory {
   slug: string;
-  index: string;
   name: string;
   shortLabel: string;
+  icon: CategoryIconKey;
   tagline: string;
   summary: string;
   description: string;
@@ -39,268 +64,363 @@ export interface MainCategory {
   innerCategories: InnerCategory[];
 }
 
+export interface HeroSlide {
+  type: "image" | "video";
+  src: string;
+  mobileSrc?: string;
+  poster?: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  alt: string;
+  href: string;
+  ctaLabel: string;
+}
+
+export interface TestimonialItem {
+  name: string;
+  role: string;
+  division: string;
+  quote: string;
+}
+
 export const siteData = {
   brand: {
-    name: "ARCADIA CASTLE",
+    name: "Arcadia Castle",
     shortName: "Arcadia Castle",
-    descriptor: "Multi-Sector Enterprise",
+    descriptor: "Biodiversity & Wellness Campus",
+    logo: "/logo/arcadia-castle-logo.jpg",
     tagline:
-      "Thoughtfully structured divisions across healthcare, education, living, and curated lifestyle.",
-    email: "hello@arcadiacastle.com",
-    phoneDisplay: "+91 98470 00000",
-    phoneHref: "tel:+919847000000",
-    addressLine1: "Arcadia Castle Atrium, MG Avenue",
-    addressLine2: "Kochi, Kerala 682016",
-    hours: "Mon – Sat • 9:00 AM – 6:30 PM",
+      "Centre for Healthcare, Integral Education, Sustainable Agriculture, and Guided Travels in Chalakudy, Kerala.",
+    email: "arcadiahealthsciences@gmail.com",
+    phoneDisplay: "+91 95442 13366",
+    phoneHref: "tel:+919544213366",
+    secondaryPhoneDisplay: "+91 95442 13366",
+    secondaryPhoneHref: "tel:+919544213366",
+    whatsappHref:
+      "https://wa.me/919544213366?text=Hello%20Arcadia%20Castle%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.",
+    addressLine1: "Green Garden Avenue, Potta Ashramam Road",
+    addressLine2: "Potta P.O., Chalakudy, Thrissur, Kerala",
+    hours: "Mon – Sat · 8:30 AM – 6:30 PM",
   },
 
   navigation: [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
-    { label: "Categories", href: "/categories" },
+    { label: "Services", href: "/services" },
     { label: "Gallery", href: "/gallery" },
   ],
 
   hero: {
-    eyebrow: "ARCADIA CASTLE • FOUR CORE DIVISIONS",
-    headline: "Clarity, Craft & Multi-Category Excellence.",
-    subheadline:
-      "An integrated group uniting specialized practices in Healthcare, Education, Living & Hospitality, and Lifestyle — designed around calm precision and everyday trust.",
-    primaryCta: { label: "Explore Categories", href: "/categories" },
-    secondaryCta: { label: "About Arcadia", href: "/about" },
     slides: [
       {
-        title: "Arcadia Castle Flagship Atrium",
-        category: "Multi-Sector Architecture",
-        image:
-          "https://images.unsplash.com/photo-1565262353342-6e919eab5b58?auto=format&fit=crop&w=1600&q=85",
-        alt: "Minimalist white architectural interior lobby at Arcadia Castle",
+        type: "image",
+        src: "/img/des.png",
+        mobileSrc: "/img/des.png",
+        eyebrow: "Arcadia Castle · Chalakudy",
+        title: "Healthcare, Education & Nature in One Campus",
+        subtitle:
+          "Homeopathy, Dental, Ayurveda, Psychiatry, Integral Education, Agriculture, and Tours & Travels under one trusted roof.",
+        alt: "Arcadia Castle main campus building at Green Garden Avenue, Chalakudy",
+        href: "/services",
+        ctaLabel: "Explore Services",
       },
       {
-        title: "Healthcare & Clinical Precision",
-        category: "01 • 4 Specialized Practices",
-        image:
-          "https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1600&q=85",
-        alt: "Bright modern healthcare suite with precision clinical equipment",
+        type: "image",
+        src: "/img/tours-retreat-poolside.jpg",
+        mobileSrc: "/img/tours-retreat-poolside.jpg",
+        eyebrow: "Biodiversity & Wellness Campus",
+        title: "Where Nature Heals, Learning Inspires & Life Thrives",
+        subtitle:
+          "United in Chalakudy across Healthcare, Integral Education, Sustainable Agriculture, and Guided Retreats.",
+        alt: "Lush green courtyard, swimming pool, and Arcadia pavilion at Chalakudy campus",
+        href: "/services",
+        ctaLabel: "Explore Divisions",
       },
       {
-        title: "Education & Academic Commons",
-        category: "02 • 2 Learning Academies",
-        image:
-          "https://images.unsplash.com/photo-1533511105234-0029ad9ac542?auto=format&fit=crop&w=1600&q=85",
-        alt: "Contemporary multi-level academic library hall",
+        type: "image",
+        src: "/img/campus-pool-evening.jpg",
+        mobileSrc: "/img/campus-pool-evening.jpg",
+        eyebrow: "Specialized Divisions",
+        title: "Designed for Families, Students & Visitors",
+        subtitle:
+          "From clinical consultations and youth academies to eco-retreats and guided travel experiences.",
+        alt: "Illuminated evening courtyard and pool at Arcadia Castle",
+        href: "/contact",
+        ctaLabel: "Book a Visit",
       },
-      {
-        title: "Living & Architectural Spaces",
-        category: "03 • 2 Hospitality Suites",
-        image:
-          "https://images.unsplash.com/photo-1553031775-0aaee2273970?auto=format&fit=crop&w=1600&q=85",
-        alt: "Clean white geometric interior architecture",
-      },
-    ],
+    ] as HeroSlide[],
   },
-
-  overviewMetrics: [
-    {
-      value: "04",
-      label: "Main Categories",
-      detail: "Healthcare, Education, Living & Lifestyle",
-    },
-    {
-      value: "10",
-      label: "Inner Divisions",
-      detail: "Structured 4 • 2 • 2 • 2 across core verticals",
-    },
-    {
-      value: "100%",
-      label: "Focused Standards",
-      detail: "Unified brand oversight with domain specialists",
-    },
-    {
-      value: "01",
-      label: "Connected Desk",
-      detail: "Single gateway for consultations & inquiries",
-    },
-  ],
 
   about: {
-    eyebrow: "ABOUT ARCADIA CASTLE",
-    title: "Built on quiet discipline, designed to serve distinct life essentials.",
-    lead: "Arcadia Castle brings four independent disciplines together under one transparent roof — allowing families, learners, and organizations to move seamlessly across care, knowledge, spaces, and craft.",
+    eyebrow: "About Arcadia Castle",
+    title: "A Peaceful Green Campus Built Around Holistic Growth",
+    lead: "Located on Potta Ashramam Road in Chalakudy, Arcadia Castle brings clinical healthcare, integral education, sustainable agriculture, and curated travel retreats together in a single restorative setting.",
     storyParagraphs: [
-      "Every division within Arcadia Castle operates with dedicated specialists while sharing a single standard: uncluttered environments, honest communication, and thoughtful long-term value.",
-      "From restorative clinical care in Dental and Homeopathy to structured academic pathways, calm living suites, and mindful design retail, our portfolio is intentionally curated rather than crowded.",
+      "Founded as the Arcadia Life Biodiversity Campus, our centre unites qualified practitioners in Homeopathy, Dentistry, Ayurveda, and Psychiatry alongside educators, coaches, and ecological growers.",
+      "Rather than fragmented facilities, families and visitors experience calm open grounds, transparent guidance, and coordinated care across every division.",
     ],
-    founder: {
-      name: "Leadership & Stewardship",
-      role: "Founder's Note • Arcadia Castle",
-      quote:
-        "We believe institutions earn lasting trust not through noise, but through clean spaces, attentive specialists, and consistent care in every detail.",
-      image:
-        "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1200&q=85",
-      alt: "Leadership portrait in a sunlit glass architectural setting",
-    },
+    campusImage: "/img/campus-inauguration-courtyard.jpg",
+    campusAlt: "Arcadia Castle courtyard gathering and main campus wing",
+    secondaryImage: "/img/campus-pool-garden.jpg",
+    secondaryAlt: "Arcadia Castle pool and landscaped green garden",
+    vision:
+      "To nurture a calm, self-sustaining biodiversity sanctuary in Kerala where integrative healthcare, value-based learning, ecological farming, and restorative hospitality thrive together for every generation.",
+    mission:
+      "To deliver attentive, root-cause care across our clinics, inspire confident lifelong learners through integral education, cultivate chemical-free harvests, and welcome families and visitors into an unhurried green campus.",
     pillars: [
       {
-        number: "01",
-        title: "Clinical & Academic Integrity",
-        body: "Evidence-led specialists across healthcare practices and structured mentoring across every educational cohort.",
+        title: "Integrative Healthcare",
+        body: "HomeoCare, Dental Clinic, Ayurjeevanam, and PsychCare working with patient-first clarity.",
       },
       {
-        number: "02",
-        title: "Calm Architectural Environments",
-        body: "White-space clarity, natural daylight, and human-centered layouts across our clinics, classrooms, and suites.",
+        title: "Integral Education",
+        body: "Academic mentoring, martial arts, swimming, fine arts, and outdoor biodiversity sessions.",
       },
       {
-        number: "03",
-        title: "Cohesive Multi-Category Access",
-        body: "A clear hierarchy of four main categories and ten focused sub-divisions built for effortless discovery.",
+        title: "Green Self-Reliance",
+        body: "Organic orchards, medicinal nurseries, freshwater aquaculture, and eco-conscious retreats.",
       },
     ],
   },
+
+  campusVideoBanner: {
+    eyebrow: "Inside the Campus",
+    title: "Life at Arcadia Biodiversity Campus",
+    description:
+      "A glimpse into our green grounds in Chalakudy — from freshwater aquaculture and orchard harvests to clinical care and youth academies.",
+    videoSrc: "/video/arcadia-aquaculture-pond.mp4",
+    poster: "/img/campus-pool-garden.jpg",
+    ctaLabel: "Plan Your Visit",
+    ctaHref: "/contact",
+  },
+
+  testimonials: [
+    {
+      name: "Varghese K.",
+      role: "Dental & HomeoCare Patient",
+      division: "Healthcare",
+      quote:
+        "Calm atmosphere and very attentive doctors. My family relies on both the dental studio and homeopathy consultations at Potta.",
+    },
+    {
+      name: "Deepa Menon",
+      role: "Parent · Summer Camp & Karate",
+      division: "Education",
+      quote:
+        "My children love the swimming coaching and karate classes here. The open green campus feels safe, disciplined, and welcoming.",
+    },
+    {
+      name: "Fr. Thomas & Group",
+      role: "Community Seminar Visitors",
+      division: "Tours & Retreats",
+      quote:
+        "From the auditorium talks and art gallery walk to wholesome campus meals by the garden, our group retreat was memorable.",
+    },
+    {
+      name: "Dr. Lakshmi Nair",
+      role: "Ayurjeevanam Wellness Guest",
+      division: "Healthcare",
+      quote:
+        "The herbal garden walk, authentic Ayurvedic therapies, and serene green surroundings made my rejuvenation stay deeply restorative.",
+    },
+    {
+      name: "Mathew Joseph",
+      role: "Organic Nursery & Aquaculture Visitor",
+      division: "Agriculture",
+      quote:
+        "Seeing chemical-free fruit orchards, medicinal plant distribution, and natural pond aquaculture together in Chalakudy was truly inspiring.",
+    },
+    {
+      name: "Anitha Rajeev",
+      role: "Integral Education Parent",
+      division: "Education",
+      quote:
+        "Beyond academics, the biodiversity field studies and fine arts sessions give children a grounded, joyful learning environment.",
+    },
+  ] as TestimonialItem[],
 
   categories: [
     {
       slug: "healthcare",
-      index: "01",
       name: "Healthcare",
       shortLabel: "Healthcare",
-      tagline: "Clinical precision paired with calm, patient-first restorative care.",
+      icon: "heart-pulse",
+      tagline: "Integrative clinical care across four specialized practices.",
       summary:
-        "Four focused clinical practices spanning Dental Studio, Homeopathy, Diagnostics, and Clinical Wellness.",
+        "Homeopathy, Dental, Ayurveda, and Psychiatry delivered with calm precision and personal attention.",
       description:
-        "Our largest division brings modern dental aesthetics, classical homeopathic care, precision diagnostic screening, and rehabilitative wellness into clean, tranquil clinical settings.",
-      image:
-        "https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1400&q=85",
-      alt: "Modern bright white healthcare clinical interior",
+        "Arcadia Healthcare unites four independent medical and wellness practices — HomeoCare, Dental Clinic, Ayurjeevanam, and PsychCare — within tranquil, accessible clinical wings in Chalakudy.",
+      image: "/img/health-homeopathy-doctors.jpg",
+      alt: "Arcadia Castle medical doctors during clinical consultation",
       contact: {
-        eyebrow: "DIVISION 01 • HEALTHCARE DESK",
-        title: "Arcadia Healthcare Wing",
-        addressLine1: "Level 1, Clinical East Wing, Arcadia Castle",
-        addressLine2: "MG Avenue, Kochi, Kerala 682016",
-        phoneDisplay: "+91 98470 10101",
-        phoneHref: "tel:+919847010101",
-        email: "healthcare@arcadiacastle.com",
-        hours: "Mon – Sat • 8:30 AM – 7:00 PM",
+        eyebrow: "Healthcare Desk",
+        title: "Arcadia Healthcare Centre",
+        addressLine1: "Green Garden Avenue, Potta Ashramam Road",
+        addressLine2: "Potta P.O., Chalakudy, Kerala",
+        phoneDisplay: "+91 95442 13366",
+        phoneHref: "tel:+919544213366",
+        email: "arcadiahealthsciences@gmail.com",
+        hours: "Mon – Sat · 8:30 AM – 6:30 PM",
       },
       innerCategories: [
         {
-          slug: "dental-studio",
-          code: "01.A",
-          name: "Dental Studio",
-          tagline: "Preventive, restorative & precision smile care",
+          slug: "homeopathy",
+          name: "Homeopathy",
+          icon: "droplets",
+          tagline: "Arcadia HomeoCare — gentle, root-cause healing",
           summary:
-            "Gentle digital dentistry in calm, spotless operatories focused on long-term oral health.",
+            "Constitutional homeopathic care for respiratory, digestive, pediatric, women's health, and skin conditions.",
           description:
-            "Designed around low-stress consultations and high-clarity diagnostics, our Dental Studio covers routine hygiene, digital imaging, aligners, implants, and restorative procedures.",
+            "Arcadia HomeoCare offers thorough individual case-taking and preventive remedies tailored for allergies, asthma, lifestyle disorders, pediatric immunity, and chronic recovery.",
           highlights: [
-            "Digital Diagnostics & 3D Smile Planning",
-            "Preventive Hygiene & Pain-Managed Procedures",
-            "Cosmetic & Restorative Dentistry",
+            "Respiratory, Allergy & Pediatric Support",
+            "Women's Health & Hormonal Balance",
+            "Skin, Hair & Chronic Digestive Care",
           ],
-          image:
-            "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85",
-          alt: "Modern dental clinic chair and bright treatment studio",
+          image: "/img/health-homeopathy-doctors.jpg",
+          alt: "Arcadia HomeoCare physicians consulting patients",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85",
-              caption: "Primary Dental Operatory",
+              image: "/img/health-homeopathy-doctors.jpg",
+              caption: "Clinical Consultation Team",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1400&q=85",
-              caption: "Minimal Sterile Treatment Room",
+              image: "/img/health-homeopathy-consultation.jpg",
+              caption: "Patient Case Evaluation",
+            },
+            {
+              image: "/img/health-homeopathy-clinic-desk.jpg",
+              caption: "HomeoCare Physician Desk",
+            },
+            {
+              image: "/img/health-homeopathy-camp.jpg",
+              caption: "Community Preventive Health Camp",
+            },
+            {
+              image: "/img/health-homeopathy-lounge.jpg",
+              caption: "Peaceful Clinic Waiting Lounge",
             },
           ],
         },
         {
-          slug: "homeopathy-clinic",
-          code: "01.B",
-          name: "Homeopathy Clinic",
-          tagline: "Individualized constitutional & botanical care",
+          slug: "dental",
+          name: "Dental",
+          icon: "smile",
+          tagline: "Arcadia Dental Clinic & Conservative Health Centre",
           summary:
-            "Holistic, classical homeopathic consultations tailored to root-cause balance and gentle recovery.",
+            "Modern restorative dentistry, digital imaging, pediatric dental care, and gentle conservative treatments.",
           description:
-            "Our Homeopathy Clinic takes time for comprehensive case-taking, chronic lifestyle support, family immunity, and thoughtfully prepared remedies in a peaceful environment.",
+            "Equipped with digital radiography and modern operatories, Arcadia Dental Clinic focuses on tooth preservation, painless procedures, prosthetic restorations, and pediatric oral wellness.",
           highlights: [
-            "Individualized Constitutional Assessments",
-            "Chronic Allergy, Skin & Respiratory Care",
-            "Pediatric & Family Wellness Guidance",
+            "Digital Radiograph & Precision Diagnostics",
+            "Conservative & Restorative Procedures",
+            "Dedicated Pediatric & Senior Dental Care",
           ],
-          image:
-            "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1400&q=85",
-          alt: "Amber glass homeopathy remedy dropper bottle in natural light",
+          image: "/img/health-dental-studio.jpg",
+          alt: "Bright modern operatory at Arcadia Dental Clinic",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1400&q=85",
-              caption: "Classical Apothecary Formulations",
+              image: "/img/health-dental-studio.jpg",
+              caption: "Modern Dental Operatory",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1400&q=85",
-              caption: "Dedicated Clinical Consultation",
+              image: "/img/health-dental-care-senior.jpg",
+              caption: "Compassionate Senior Care",
+            },
+            {
+              image: "/img/health-dental-digital-xray.jpg",
+              caption: "Digital X-Ray Review",
+            },
+            {
+              image: "/img/health-dental-consultation.jpg",
+              caption: "Patient-First Consultation",
+            },
+            {
+              image: "/img/health-dental-checkup.jpg",
+              caption: "Comprehensive Oral Checkup",
+            },
+            {
+              image: "/img/health-dental-smile-patient.jpg",
+              caption: "Comfortable Treatment Experience",
             },
           ],
         },
         {
-          slug: "diagnostics-lab",
-          code: "01.C",
-          name: "Diagnostics & Lab",
-          tagline: "Accurate pathology & preventive health screening",
+          slug: "ayurveda",
+          name: "Ayurveda",
+          icon: "leaf",
+          tagline: "Arcadia Ayurjeevanam — classical & rejuvenative therapies",
           summary:
-            "Rapid, calibrated clinical testing with transparent reporting for physicians and families.",
+            "Authentic Panchakarma, joint and spine care, nutritional support, and botanical wellness.",
           description:
-            "Equipped for routine blood panels, metabolic profiles, and preventive checkups, our Diagnostics & Lab division prioritizes accuracy, hygiene, and swift digital turnaround.",
+            "Guided by experienced Ayurvedic physicians, Arcadia Ayurjeevanam combines pure herbal formulations, therapeutic treatments, nutritional regulation, and serene natural surroundings.",
           highlights: [
-            "Automated Hematology & Biochemistry",
-            "Preventive Full-Body Wellness Panels",
-            "Clean Sample Collection & Digital Reports",
+            "Panchakarma & Detoxification Therapies",
+            "Joint, Spine & Neurological Support",
+            "Nutritional & Lifestyle Rejuvenation",
           ],
-          image:
-            "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1400&q=85",
-          alt: "Clean clinical diagnostics laboratory with specialist",
+          image: "/img/health-ayurveda-herbal-garden.jpg",
+          alt: "Medicinal plants and herbal garden at Arcadia Ayurjeevanam",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1400&q=85",
-              caption: "Automated Testing Suite",
+              image: "/img/health-ayurveda-herbal-garden.jpg",
+              caption: "Campus Medicinal Garden",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1400&q=85",
-              caption: "Precision Assay Preparation",
+              image: "/img/health-ayurveda-botanicals.jpg",
+              caption: "Fresh Botanical Nursery",
+            },
+            {
+              image: "/img/health-ayurveda-wholesome-dining.jpg",
+              caption: "Wholesome Traditional Nutrition",
+            },
+            {
+              image: "/img/health-ayurveda-nature-meal.jpg",
+              caption: "Garden Wellness Dining",
+            },
+            {
+              image: "/img/health-ayurveda-wellness-camp.jpg",
+              caption: "Community Wellness Outreach",
             },
           ],
         },
         {
-          slug: "clinical-wellness",
-          code: "01.D",
-          name: "Clinical Wellness & Care",
-          tagline: "General medicine, mobility & recovery guidance",
+          slug: "psychiatry",
+          name: "Psychiatry",
+          icon: "brain",
+          tagline: "Arcadia PsychCare — compassionate mental health & counseling",
           summary:
-            "Structured primary consultations, preventive screenings, and guided recovery programs.",
+            "Early intervention, clinical counseling, adolescent guidance, and family emotional support.",
           description:
-            "Connecting outpatient medical care with guided mobility and lifestyle medicine, Clinical Wellness ensures continuity from diagnosis through sustained everyday vitality.",
+            "Arcadia PsychCare provides confidential counseling and psychological support for stress, anxiety, depression, learning difficulties, sleep concerns, and family well-being.",
           highlights: [
-            "General Consultation & Vitals Monitoring",
-            "Post-Care Mobility & Recovery Plans",
-            "Preventive Lifestyle Counseling",
+            "Stress, Anxiety & Sleep Support",
+            "Adolescent & Learning Guidance",
+            "Family Counseling & Awareness Seminars",
           ],
-          image:
-            "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=85",
-          alt: "Medical stethoscope and modern digital clinical consultation",
+          image: "/img/health-psychiatry-counseling.jpg",
+          alt: "Clinical counseling and family support desk at Arcadia PsychCare",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=85",
-              caption: "Integrated Care Coordination",
+              image: "/img/health-psychiatry-counseling.jpg",
+              caption: "Interactive Counseling Session",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1400&q=85",
-              caption: "Specialist Physician Support",
+              image: "/img/health-psychiatry-family-support.jpg",
+              caption: "Family & Youth Guidance",
+            },
+            {
+              image: "/img/health-psychiatry-session.jpg",
+              caption: "Supportive Evaluation Desk",
+            },
+            {
+              image: "/img/health-psychiatry-group-therapy.jpg",
+              caption: "Mindfulness & Group Dialogue",
+            },
+            {
+              image: "/img/health-psychiatry-seminar.jpg",
+              caption: "Community Mental Health Seminar",
             },
           ],
         },
@@ -308,257 +428,436 @@ export const siteData = {
     },
     {
       slug: "education",
-      index: "02",
       name: "Education",
       shortLabel: "Education",
-      tagline: "Focused learning environments designed for clarity and growth.",
+      icon: "graduation-cap",
+      tagline: "Integral learning across academics, sports, arts, and nature.",
       summary:
-        "Two dedicated learning pathways covering Academic Excellence and Career & Skill Training.",
+        "Academic & communication coaching, karate & swimming training, creative arts, and biodiversity workshops.",
       description:
-        "Arcadia Castle's Education division supports disciplined scholarship and practical capability — combining quiet architectural study environments with mentored cohorts.",
-      image:
-        "https://images.unsplash.com/photo-1533511105234-0029ad9ac542?auto=format&fit=crop&w=1400&q=85",
-      alt: "Multi-level modern academic library hall",
+        "Arcadia Edu Zone promotes integral education that nurtures curiosity, confidence, physical discipline, and creative expression in an unhurried green campus.",
+      image: "/img/edu-integral-auditorium.jpg",
+      alt: "Integral education lecture and seminar at Arcadia Castle",
       contact: {
-        eyebrow: "DIVISION 02 • EDUCATION DESK",
-        title: "Arcadia Academic Commons",
-        addressLine1: "Level 2, Academic Commons, Arcadia Castle",
-        addressLine2: "MG Avenue, Kochi, Kerala 682016",
-        phoneDisplay: "+91 98470 20202",
-        phoneHref: "tel:+919847020202",
-        email: "education@arcadiacastle.com",
-        hours: "Mon – Sat • 9:00 AM – 6:00 PM",
+        eyebrow: "Education Desk",
+        title: "Arcadia Edu Zone",
+        addressLine1: "Green Garden Avenue, Potta Ashramam Road",
+        addressLine2: "Potta P.O., Chalakudy, Kerala",
+        phoneDisplay: "+91 95442 13366",
+        phoneHref: "tel:+919544213366",
+        email: "arcadiahealthsciences@gmail.com",
+        hours: "Mon – Sat · 9:00 AM – 6:00 PM",
       },
       innerCategories: [
         {
-          slug: "academic-excellence",
-          code: "02.A",
-          name: "Academic Excellence",
-          tagline: "Structured foundations & higher-study mentoring",
+          slug: "integral-education",
+          name: "Integral Education",
+          icon: "book-open",
+          tagline: "Edu Prime — communication, science & leadership skills",
           summary:
-            "Small-cohort instruction, curated library access, and concept-first academic preparation.",
+            "Communicative English, personality development, study mentoring, and competitive readiness.",
           description:
-            "Built to help students develop genuine subject mastery rather than rote memorization, our Academic Excellence wing offers guided seminars, assessment feedback, and quiet study halls.",
+            "Designed to build confidence and independent thinking, our Integral Education wing conducts interactive seminars, spoken English workshops, and academic mentoring.",
           highlights: [
-            "Small-Batch Concept Mastery",
-            "Curated Reference Library & Study Halls",
-            "Individual Progress Mentorship",
+            "Communicative English & Public Speaking",
+            "Personality & Leadership Development",
+            "Academic & Competitive Exam Mentoring",
           ],
-          image:
-            "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=85",
-          alt: "Clean bright modern classroom and study space",
+          image: "/img/edu-integral-auditorium.jpg",
+          alt: "Students attending integral education session in Arcadia hall",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=85",
-              caption: "Minimalist Lecture Classroom",
+              image: "/img/edu-integral-auditorium.jpg",
+              caption: "Campus Seminar Hall",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85",
-              caption: "Arcadia Reference Library",
+              image: "/img/edu-integral-seminar.jpg",
+              caption: "Interactive Student Session",
+            },
+            {
+              image: "/img/edu-integral-awards.jpg",
+              caption: "Student Merit Recognition",
+            },
+            {
+              image: "/img/edu-integral-workshop.jpg",
+              caption: "Youth Dialogue Workshop",
             },
           ],
         },
         {
-          slug: "skill-career-academy",
-          code: "02.B",
-          name: "Skill & Career Academy",
-          tagline: "Applied workshops & modern professional readiness",
+          slug: "martial-arts-swimming",
+          name: "Martial Arts & Swimming",
+          icon: "waves",
+          tagline: "Karate academy & supervised swimming coaching",
           summary:
-            "Hands-on certifications, communication labs, and project-based industry training.",
+            "Structured martial arts discipline and safe swimming camps for children and adults.",
           description:
-            "Bridging academic foundations with real-world careers, our Skill & Career Academy conducts collaborative workshops in communication, digital tools, and leadership readiness.",
+            "Led by certified instructors in our open-air pavilion and campus pool, learners build strength, water safety, balance, and self-discipline across all age groups.",
           highlights: [
-            "Hands-On Collaborative Workshops",
-            "Portfolio & Career Coaching",
-            "Weekend & Modular Certification Tracks",
+            "Arcadia Karate & Self-Defense Classes",
+            "All-Age Supervised Swimming Coaching",
+            "Summer Fitness & Youth Camps",
           ],
-          image:
-            "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85",
-          alt: "Collaborative learners in a modern workshop session",
+          image: "/img/edu-karate-academy.jpg",
+          alt: "Youth karate training in Arcadia Castle open pavilion",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85",
-              caption: "Peer Studio & Mentorship",
+              image: "/img/edu-karate-academy.jpg",
+              caption: "Arcadia Karate Pavilion",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1533511105234-0029ad9ac542?auto=format&fit=crop&w=1400&q=85",
-              caption: "Central Knowledge Commons",
+              image: "/img/edu-karate-training.jpg",
+              caption: "Kata & Technique Practice",
+            },
+            {
+              image: "/img/edu-karate-discipline.jpg",
+              caption: "Youth Martial Arts Cohort",
+            },
+            {
+              image: "/img/edu-swimming-coaching.jpg",
+              caption: "Poolside Swimming Coaching",
+            },
+            {
+              image: "/img/edu-swimming-learners.jpg",
+              caption: "Safe Water Confidence Camp",
+            },
+          ],
+        },
+        {
+          slug: "arts-creative-studio",
+          name: "Arts & Creative Studio",
+          icon: "palette",
+          tagline: "Drawing, painting, music & gallery appreciation",
+          summary:
+            "Foundational drawing and painting classes, instrumental music, and seasonal campus art exhibitions.",
+          description:
+            "From beginner sketching and canvas painting to violin, guitar, keyboard, and dance, our creative studio encourages imagination with individual teacher attention.",
+          highlights: [
+            "Drawing & Painting Foundations",
+            "Music Hub (Violin, Guitar, Keyboard)",
+            "On-Campus Art Exhibitions",
+          ],
+          image: "/img/edu-arts-gallery-hall.jpg",
+          alt: "Arcadia Castle fine arts exhibition room",
+          gallery: [
+            {
+              image: "/img/edu-arts-gallery-hall.jpg",
+              caption: "Arcadia Art Gallery Space",
+            },
+            {
+              image: "/img/edu-arts-exhibition.jpg",
+              caption: "Community Painting Exhibition",
+            },
+            {
+              image: "/img/edu-arts-canvas.jpg",
+              caption: "Fine Arts Canvas Showcase",
+            },
+          ],
+        },
+        {
+          slug: "biodiversity-learning",
+          name: "Biodiversity Learning",
+          icon: "trees",
+          tagline: "Outdoor ecology & nature-based field workshops",
+          summary:
+            "Hands-on environmental literacy, ecosystem restoration talks, and guided botanical walks.",
+          description:
+            "Turning our living campus into an open classroom, students explore native flora, sustainable water use, and biodiversity conservation firsthand.",
+          highlights: [
+            "Guided Nature & Botanical Walks",
+            "Ecosystem Restoration Workshops",
+            "Practical Environmental Stewardship",
+          ],
+          image: "/img/edu-biodiversity-field-study.jpg",
+          alt: "Students studying biodiversity outdoors on Arcadia campus",
+          gallery: [
+            {
+              image: "/img/edu-biodiversity-field-study.jpg",
+              caption: "Outdoor Field Study",
+            },
+            {
+              image: "/img/edu-biodiversity-canopy.jpg",
+              caption: "Learning Under Green Canopy",
+            },
+            {
+              image: "/img/edu-biodiversity-garden.jpg",
+              caption: "Botanical Observation Walk",
             },
           ],
         },
       ],
     },
     {
-      slug: "living-hospitality",
-      index: "03",
-      name: "Living & Hospitality",
-      shortLabel: "Hospitality",
-      tagline: "Architectural stillness across residences and boutique stays.",
+      slug: "agriculture",
+      name: "Agriculture",
+      shortLabel: "Agriculture",
+      icon: "sprout",
+      tagline: "Arcadia Agri Concepts — sustainable cultivation & aquaculture.",
       summary:
-        "Two curated spatial verticals offering Boutique Residences and Retreat Suites.",
+        "Freshwater fish farming, organic orchards, medicinal plant nurseries, and living campus ecology.",
       description:
-        "Guided by natural light, clean geometry, and restorative comfort, our Living & Hospitality division crafts serene residential stays and leisure retreats.",
-      image:
-        "https://images.unsplash.com/photo-1553031775-0aaee2273970?auto=format&fit=crop&w=1400&q=85",
-      alt: "Minimalist white curved architectural building interior",
+        "Rooted in natural taste and ecological balance, Arcadia Agri Concepts demonstrates practical, chemical-free cultivation across ponds, orchards, and sapling nurseries.",
+      image: "/img/agri-aquaculture-harvest.jpg",
+      alt: "Freshwater aquaculture harvest at Arcadia Castle farm",
       contact: {
-        eyebrow: "DIVISION 03 • HOSPITALITY DESK",
-        title: "Arcadia Living & Residences",
-        addressLine1: "Courtyard Pavilion, North Wing, Arcadia Castle",
-        addressLine2: "MG Avenue, Kochi, Kerala 682016",
-        phoneDisplay: "+91 98470 30303",
-        phoneHref: "tel:+919847030303",
-        email: "hospitality@arcadiacastle.com",
-        hours: "Daily • 8:00 AM – 9:00 PM",
+        eyebrow: "Agriculture Desk",
+        title: "Arcadia Agri Concepts",
+        addressLine1: "Green Garden Avenue, Potta Ashramam Road",
+        addressLine2: "Potta P.O., Chalakudy, Kerala",
+        phoneDisplay: "+91 95442 13366",
+        phoneHref: "tel:+919544213366",
+        email: "arcadiahealthsciences@gmail.com",
+        hours: "Mon – Sat · 7:30 AM – 5:30 PM",
       },
       innerCategories: [
         {
-          slug: "boutique-residences",
-          code: "03.A",
-          name: "Boutique Residences",
-          tagline: "Light-filled contemporary suites & quiet living",
+          slug: "aquaculture",
+          name: "Aquaculture",
+          icon: "fish",
+          tagline: "Clean freshwater pond farming & live harvests",
           summary:
-            "Minimalist residential sanctuaries designed for serene urban and waterside stays.",
+            "Managed freshwater aquaculture ponds producing healthy, farm-fresh fish on campus.",
           description:
-            "Thoughtful natural ventilation, linen textures, and calm neutral interiors create spaces where guests and long-stay residents feel immediately grounded.",
+            "Our integrated aquaculture tanks maintain balanced water quality and natural feed practices, supplying fresh harvests directly from the campus pond.",
           highlights: [
-            "Daylit Minimalist Interiors",
-            "Extended-Stay & Executive Comfort",
-            "Concierge Housekeeping & Privacy",
+            "Clean Freshwater Pond Cultivation",
+            "Scheduled Farm-Direct Harvests",
+            "Integrated Water & Garden Reuse",
           ],
-          image:
-            "https://images.unsplash.com/photo-1591965293284-79d4586f4520?auto=format&fit=crop&w=1400&q=85",
-          alt: "Sunlit minimalist white living space overlooking calm water",
+          image: "/img/agri-aquaculture-harvest.jpg",
+          alt: "Fresh fish harvest weighed at Arcadia aquaculture unit",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1591965293284-79d4586f4520?auto=format&fit=crop&w=1400&q=85",
-              caption: "Daylit Residence Suite",
+              image: "/img/agri-aquaculture-harvest.jpg",
+              caption: "Fresh Pond Harvest Weighing",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1400&q=85",
-              caption: "Signature Suite Bedroom",
+              image: "/img/agri-aquaculture-net.jpg",
+              caption: "Live Aquaculture Netting",
+            },
+          ],
+          video: {
+            src: "/video/arcadia-aquaculture-pond.mp4",
+            poster: "/img/agri-aquaculture-harvest.jpg",
+            caption: "Live Aquaculture Harvest at Arcadia Pond",
+          },
+        },
+        {
+          slug: "organic-orchards",
+          name: "Organic Orchards",
+          icon: "apple",
+          tagline: "Seasonal tropical fruits & chemical-free vegetables",
+          summary:
+            "Jackfruit, mango, berries, gourds, and kitchen-garden produce grown naturally.",
+          description:
+            "Cultivated without synthetic pesticides, our campus orchards yield seasonal fruits and vegetables that also nourish campus gatherings and wellness programs.",
+          highlights: [
+            "Natural Tropical Fruit Orchards",
+            "Trellis Vegetables & Leafy Greens",
+            "Compost-Enriched Soil Practices",
+          ],
+          image: "/img/agri-orchard-harvest.jpg",
+          alt: "Fresh fruit harvest in Arcadia organic orchard",
+          gallery: [
+            {
+              image: "/img/agri-orchard-harvest.jpg",
+              caption: "Seasonal Fruit Harvest",
+            },
+            {
+              image: "/img/agri-orchard-jackfruit.jpg",
+              caption: "Campus Jackfruit Cultivation",
+            },
+            {
+              image: "/img/agri-orchard-vegetables.jpg",
+              caption: "Organic Vegetable Trellis",
+            },
+            {
+              image: "/img/agri-orchard-berries.jpg",
+              caption: "Homegrown Fruit Picking",
             },
           ],
         },
         {
-          slug: "retreat-leisure-suites",
-          code: "03.B",
-          name: "Retreat & Leisure Suites",
-          tagline: "Restorative hospitality & destination lounges",
+          slug: "plant-nursery",
+          name: "Plant Nursery",
+          icon: "flower-2",
+          tagline: "Medicinal herbs, fruit saplings & green distribution",
           summary:
-            "Calm leisure escapes combining open-air decks, warm service, and quiet refinement.",
+            "Healthy potted saplings, Ayurvedic herbs, and ornamental plants prepared for community planting.",
           description:
-            "Crafted for restorative getaways and intimate gatherings, our Retreat Suites blend bespoke hospitality with tranquil poolside and garden courtyards.",
+            "Supporting home gardens and school green drives, our nursery raises resilient fruit, timber, and medicinal saplings suited to Kerala's climate.",
           highlights: [
-            "Curated Leisure & Poolside Decks",
-            "Private Hosting & Quiet Lounges",
-            "Bespoke Hospitality Service",
+            "Medicinal & Ayurvedic Herb Saplings",
+            "Grafted Fruit & Garden Plants",
+            "Community Sapling Distribution",
           ],
-          image:
-            "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",
-          alt: "Boutique leisure retreat poolside deck",
+          image: "/img/agri-nursery-planting.jpg",
+          alt: "Nursery sapling preparation at Arcadia Biodiversity Campus",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",
-              caption: "Outdoor Retreat Courtyard",
+              image: "/img/agri-nursery-planting.jpg",
+              caption: "Sapling Care & Potting",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85",
-              caption: "Sunlit Timber & Linen Villa",
+              image: "/img/agri-nursery-inspection.jpg",
+              caption: "Nursery Walkthrough",
+            },
+            {
+              image: "/img/agri-nursery-distribution.jpg",
+              caption: "Community Sapling Dispatch",
+            },
+          ],
+        },
+        {
+          slug: "biodiversity-campus",
+          name: "Biodiversity Campus",
+          icon: "sun",
+          tagline: "Eco-landscaping & green stewardship",
+          summary:
+            "Tree-lined walkways, rainwater harmony, and clean green campus grounds.",
+          description:
+            "Every corner of Arcadia Castle is maintained as a living green sanctuary supporting birds, pollinators, clean air, and tranquil outdoor spaces.",
+          highlights: [
+            "Lush Native Tree Cover",
+            "Clean Waste & Compost Systems",
+            "Restorative Green Walkways",
+          ],
+          image: "/img/campus-green-avenue.jpg",
+          alt: "Lush green garden pathway at Arcadia Castle",
+          gallery: [
+            {
+              image: "/img/campus-green-avenue.jpg",
+              caption: "Green Garden Avenue",
+            },
+            {
+              image: "/img/campus-lawn-walkway.jpg",
+              caption: "Stone-Paved Lawn Pathway",
+            },
+            {
+              image: "/img/campus-pool-garden.jpg",
+              caption: "Garden Courtyard",
             },
           ],
         },
       ],
     },
     {
-      slug: "lifestyle-craft",
-      index: "04",
-      name: "Lifestyle & Craft",
-      shortLabel: "Lifestyle",
-      tagline: "Everyday objects, specialty coffee, and quiet design spaces.",
+      slug: "tours-travels",
+      name: "Tours & Travels",
+      shortLabel: "Tours & Travels",
+      icon: "compass",
+      tagline: "Campus retreats, study excursions, and curated group journeys.",
       summary:
-        "Two experiential spaces uniting Artisan Retail & Objects and Specialty Coffee Studio.",
+        "Day retreats at Arcadia grounds, educational coach excursions, and wellness travel coordination.",
       description:
-        "Our Lifestyle & Craft division celebrates tactile materials and slower daily rituals — curating thoughtful design objects alongside calm workspace hospitality.",
-      image:
-        "https://images.unsplash.com/photo-1766802981819-602e8f93b0de?auto=format&fit=crop&w=1400&q=85",
-      alt: "Minimalist architectural gallery and ceramic store",
+        "Arcadia Tours & Travels organizes refreshing day retreats within our green campus as well as coordinated coach excursions and wellness journeys for families, schools, and community groups.",
+      image: "/img/tours-retreat-poolside.jpg",
+      alt: "Arcadia poolside retreat and landscaped grounds",
       contact: {
-        eyebrow: "DIVISION 04 • LIFESTYLE DESK",
-        title: "Arcadia Lifestyle & Coffee Studio",
-        addressLine1: "Ground Atrium Gallery, Arcadia Castle",
-        addressLine2: "MG Avenue, Kochi, Kerala 682016",
-        phoneDisplay: "+91 98470 40404",
-        phoneHref: "tel:+919847040404",
-        email: "lifestyle@arcadiacastle.com",
-        hours: "Tue – Sun • 9:30 AM – 8:30 PM",
+        eyebrow: "Tours & Travels Desk",
+        title: "Arcadia Tours & Retreats",
+        addressLine1: "Green Garden Avenue, Potta Ashramam Road",
+        addressLine2: "Potta P.O., Chalakudy, Kerala",
+        phoneDisplay: "+91 95442 13366",
+        phoneHref: "tel:+919544213366",
+        email: "arcadiahealthsciences@gmail.com",
+        hours: "Daily · 8:00 AM – 8:00 PM",
       },
       innerCategories: [
         {
-          slug: "artisan-objects-retail",
-          code: "04.A",
-          name: "Artisan Objects & Retail",
-          tagline: "Tactile ceramics, textiles & minimal essentials",
+          slug: "campus-retreats",
+          name: "Campus Day Retreats",
+          icon: "trees",
+          tagline: "Poolside leisure, garden dining & evening gatherings",
           summary:
-            "Gallery-like retail presenting handcrafted ceramics, essentials, and enduring home objects.",
+            "Peaceful full-day campus retreats featuring swimming pool access, open-air dining, and evening screenings.",
           description:
-            "Inspired by minimalist gallery proportions, our retail space showcases small-batch ceramics, natural textiles, and curated everyday pieces selected for longevity.",
+            "Ideal for family get-togethers, alumni meets, and wellness day-outs, our campus offers quiet garden lawns, pool access, hall facilities, and wholesome traditional meals.",
           highlights: [
-            "Small-Batch Ceramics & Homeware",
-            "Natural Textiles & Minimal Apparel",
-            "Architectural Gallery Curation",
+            "Poolside Courtyard & Lawn Access",
+            "Traditional Garden Dining",
+            "Evening Open-Air Screenings",
           ],
-          image:
-            "https://images.unsplash.com/photo-1766802981819-602e8f93b0de?auto=format&fit=crop&w=1400&q=85",
-          alt: "Minimal white architectural boutique displaying ceramics",
+          image: "/img/tours-retreat-poolside.jpg",
+          alt: "Poolside leisure retreat at Arcadia Castle",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1766802981819-602e8f93b0de?auto=format&fit=crop&w=1400&q=85",
-              caption: "Gallery Showroom Floor",
+              image: "/img/tours-retreat-poolside.jpg",
+              caption: "Daytime Poolside Courtyard",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=85",
-              caption: "Curated Textile Capsule",
+              image: "/img/tours-retreat-evening-cinema.jpg",
+              caption: "Evening Poolside Screening",
+            },
+            {
+              image: "/img/tours-retreat-garden-dining.jpg",
+              caption: "Outdoor Group Dining",
+            },
+            {
+              image: "/img/campus-pool-evening.jpg",
+              caption: "Illuminated Night Pool",
             },
           ],
         },
         {
-          slug: "specialty-coffee-studio",
-          code: "04.B",
-          name: "Specialty Coffee & Studio",
-          tagline: "Pour-over craft & quiet creative seating",
+          slug: "educational-excursions",
+          name: "Study Excursions",
+          icon: "bus",
+          tagline: "Guided coach tours & institutional field visits",
           summary:
-            "A serene specialty coffee bar paired with clean acoustic tables for reading and work.",
+            "Organized group travel, student field trips, and comfortable coach coordination.",
           description:
-            "Designed for focused mornings and unhurried conversations, our Coffee Studio pairs single-origin pour-overs with calm white architectural seating.",
+            "We arrange end-to-end itinerary planning, comfortable tourist coaches, and guided educational or cultural outings across Kerala for schools and community groups.",
           highlights: [
-            "Single-Origin Pour-Over & Espresso Bar",
-            "Quiet Reading & Co-Work Tables",
-            "Minimalist Acoustic Interior",
+            "Coordinated Tourist Coach Transfers",
+            "Student & Biodiversity Field Trips",
+            "Safe Group Logistics & Hosting",
           ],
-          image:
-            "https://images.unsplash.com/photo-1508739826987-b79cd8b7da12?auto=format&fit=crop&w=1400&q=85",
-          alt: "Minimalist white workspace desk with pour-over coffee kettle",
+          image: "/img/tours-excursion-coach.jpg",
+          alt: "Travelers boarding tour coach for Arcadia excursion",
           gallery: [
             {
-              image:
-                "https://images.unsplash.com/photo-1508739826987-b79cd8b7da12?auto=format&fit=crop&w=1400&q=85",
-              caption: "Minimal Work & Brew Table",
+              image: "/img/tours-excursion-coach.jpg",
+              caption: "Group Tour Coach Departure",
             },
             {
-              image:
-                "https://images.unsplash.com/photo-1565262353342-6e919eab5b58?auto=format&fit=crop&w=1400&q=85",
-              caption: "Atrium Lounge & Seating",
+              image: "/img/tours-excursion-convoy.jpg",
+              caption: "Visitor Fleet Arrival",
+            },
+            {
+              image: "/img/tours-excursion-campus-arrival.jpg",
+              caption: "Campus Driveway Welcome",
+            },
+          ],
+        },
+        {
+          slug: "wellness-journeys",
+          name: "Wellness Journeys",
+          icon: "map-pin",
+          tagline: "Restorative travel paired with nature & care",
+          summary:
+            "Custom travel assistance connecting Chalakudy campus stays with regional Kerala destinations.",
+          description:
+            "Tailored for guests visiting Arcadia for Ayurvedic or holistic care, our travel desk coordinates airport pickups, scenic hill or backwater day trips, and calm itineraries.",
+          highlights: [
+            "Personalized Kerala Day Itineraries",
+            "Airport & Rail Transfer Assistance",
+            "Calm Nature & Cultural Outings",
+          ],
+          image: "/img/campus-welcome-gate.jpg",
+          alt: "Welcoming garden entrance at Arcadia Castle",
+          gallery: [
+            {
+              image: "/img/campus-welcome-gate.jpg",
+              caption: "Warm Campus Arrival",
+            },
+            {
+              image: "/img/campus-courtyard-crowd.jpg",
+              caption: "Community Gathering & Hosting",
+            },
+            {
+              image: "/img/campus-clinic-entrance.jpg",
+              caption: "Arcadia Main Campus Wing",
             },
           ],
         },

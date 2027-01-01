@@ -71,22 +71,22 @@ export default function ContactFormClient({
       (s) => s.slug === resolvedSubSlug
     );
     return (
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-10">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f7f7f5] text-[#8b6f47]">
+      <div className="rounded-3xl border border-[#1c1210]/10 bg-white p-8 sm:p-10">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf4ee] text-[#1b6b40]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="mt-5 text-2xl font-semibold text-[#121417]">
+        <h2 className="font-serif-editorial mt-5 text-3xl font-semibold text-[#1c1210]">
           Inquiry Received
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#4e5562]">
-          Thank you, <span className="font-semibold text-[#121417]">{name}</span>.
+        <p className="mt-3 text-sm leading-relaxed text-[#4a403d]">
+          Thank you, <span className="font-semibold text-[#1c1210]">{name}</span>.
           Your request for{" "}
-          <span className="font-semibold text-[#121417]">
+          <span className="font-semibold text-[#1c1210]">
             {activeCategory.name}
             {selectedSub ? ` — ${selectedSub.name}` : ""}
           </span>{" "}
-          has been recorded. Our division desk will follow up via{" "}
-          <span className="font-medium text-[#121417]">{email}</span>.
+          has been recorded. Our campus desk will respond to{" "}
+          <span className="font-semibold text-[#1c1210]">{email}</span>.
         </p>
 
         <button
@@ -98,7 +98,7 @@ export default function ContactFormClient({
             setPhone("");
             setMessage("");
           }}
-          className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#121417] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#121417] uppercase transition-colors hover:bg-[#121417] hover:text-white"
+          className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1b6b40] px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#134e2e]"
         >
           Send Another Inquiry
         </button>
@@ -109,14 +109,11 @@ export default function ContactFormClient({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-9"
+      className="rounded-3xl border border-[#1c1210]/10 bg-white p-6 sm:p-9"
     >
-      <div className="border-b border-slate-100 pb-5">
-        <p className="text-[11px] font-semibold tracking-[0.2em] text-[#8b6f47] uppercase">
-          DIRECT INQUIRY
-        </p>
-        <h2 className="mt-1.5 text-2xl font-semibold text-[#121417]">
-          {deskLabel ? `Reach Our ${deskLabel} Desk` : "Reach Our Division Desk"}
+      <div className="border-b border-[#1c1210]/8 pb-5">
+        <h2 className="font-serif-editorial text-2xl font-semibold text-[#1c1210] sm:text-3xl">
+          {deskLabel ? `Reach Our ${deskLabel} Desk` : "Reach Our Campus Desk"}
         </h2>
       </div>
 
@@ -124,7 +121,7 @@ export default function ContactFormClient({
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#121417] uppercase"
+            className="block text-xs font-semibold text-[#1c1210]"
           >
             Full Name *
           </label>
@@ -135,14 +132,14 @@ export default function ContactFormClient({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-[#fafaf8] px-4 py-3 text-sm text-[#121417] outline-none transition-colors focus:border-[#121417] focus:bg-white"
+            className="mt-2 w-full rounded-xl border border-[#1c1210]/15 bg-[#f9f8f6] px-4 py-3 text-sm text-[#1c1210] outline-none transition-colors focus:border-[#1b6b40] focus:bg-white"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#121417] uppercase"
+            className="block text-xs font-semibold text-[#1c1210]"
           >
             Email Address *
           </label>
@@ -153,14 +150,14 @@ export default function ContactFormClient({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-[#fafaf8] px-4 py-3 text-sm text-[#121417] outline-none transition-colors focus:border-[#121417] focus:bg-white"
+            className="mt-2 w-full rounded-xl border border-[#1c1210]/15 bg-[#f9f8f6] px-4 py-3 text-sm text-[#1c1210] outline-none transition-colors focus:border-[#1b6b40] focus:bg-white"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-phone"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#121417] uppercase"
+            className="block text-xs font-semibold text-[#1c1210]"
           >
             Phone Number
           </label>
@@ -169,27 +166,27 @@ export default function ContactFormClient({
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98470 00000"
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-[#fafaf8] px-4 py-3 text-sm text-[#121417] outline-none transition-colors focus:border-[#121417] focus:bg-white"
+            placeholder="+91 95442 13366"
+            className="mt-2 w-full rounded-xl border border-[#1c1210]/15 bg-[#f9f8f6] px-4 py-3 text-sm text-[#1c1210] outline-none transition-colors focus:border-[#1b6b40] focus:bg-white"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-category"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#121417] uppercase"
+            className="block text-xs font-semibold text-[#1c1210]"
           >
-            Main Category
+            Main Division
           </label>
           <select
             id="contact-category"
             value={categorySlug}
             onChange={(e) => handleCategoryChange(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-[#fafaf8] px-4 py-3 text-sm text-[#121417] outline-none transition-colors focus:border-[#121417] focus:bg-white"
+            className="mt-2 w-full rounded-xl border border-[#1c1210]/15 bg-[#f9f8f6] px-4 py-3 text-sm text-[#1c1210] outline-none transition-colors focus:border-[#1b6b40] focus:bg-white"
           >
             {siteData.categories.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
-                {cat.index} — {cat.name}
+                {cat.name}
               </option>
             ))}
           </select>
@@ -198,21 +195,20 @@ export default function ContactFormClient({
         <div className="sm:col-span-2">
           <label
             htmlFor="contact-sub"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#121417] uppercase"
+            className="block text-xs font-semibold text-[#1c1210]"
           >
-            Inner Category ({activeCategory.innerCategories.length} options in{" "}
-            {activeCategory.name})
+            Specific Practice ({activeCategory.name})
           </label>
           <select
             id="contact-sub"
             value={resolvedSubSlug}
             onChange={(e) => setSubSlug(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-slate-200 bg-[#fafaf8] px-4 py-3 text-sm text-[#121417] outline-none transition-colors focus:border-[#121417] focus:bg-white"
+            className="mt-2 w-full rounded-xl border border-[#1c1210]/15 bg-[#f9f8f6] px-4 py-3 text-sm text-[#1c1210] outline-none transition-colors focus:border-[#1b6b40] focus:bg-white"
           >
             <option value="">General {activeCategory.name} Inquiry</option>
             {activeCategory.innerCategories.map((sub) => (
               <option key={sub.slug} value={sub.slug}>
-                {sub.code} — {sub.name}
+                {sub.name}
               </option>
             ))}
           </select>
@@ -221,7 +217,7 @@ export default function ContactFormClient({
         <div className="sm:col-span-2">
           <label
             htmlFor="contact-message"
-            className="block text-xs font-semibold tracking-[0.12em] text-[#121417] uppercase"
+            className="block text-xs font-semibold text-[#1c1210]"
           >
             Message
           </label>
@@ -230,19 +226,19 @@ export default function ContactFormClient({
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Share your consultation, admission, suite, or project inquiry details..."
-            className="mt-2 w-full resize-none rounded-xl border border-slate-200 bg-[#fafaf8] px-4 py-3 text-sm text-[#121417] outline-none transition-colors focus:border-[#121417] focus:bg-white"
+            placeholder="Share your consultation, class, farm, or travel inquiry details..."
+            className="mt-2 w-full resize-none rounded-xl border border-[#1c1210]/15 bg-[#f9f8f6] px-4 py-3 text-sm text-[#1c1210] outline-none transition-colors focus:border-[#1b6b40] focus:bg-white"
           />
         </div>
       </div>
 
-      <div className="mt-7 flex items-center justify-between gap-4">
-        <p className="text-xs text-[#767d89]">
-          Usually responds within one business day.
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-[#786d69]">
+          Or WhatsApp us directly at {siteData.brand.phoneDisplay}.
         </p>
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#121417] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#8b6f47]"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1b6b40] px-7 py-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#134e2e]"
         >
           <span>Submit Inquiry</span>
           <ArrowRight className="h-4 w-4" />
